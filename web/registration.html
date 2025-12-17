@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bili-Bili Batangas Login/Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primary: #76944C;
+            --color-secondary: #C8DAA6;
+            --color-accent-yellow: #FFD21F;
+            --color-cream-bg: #FBF5DB;
+            --color-neutral-dark: #A09890;
+            --color-white: #FFFFFF;
+            --color-dark-green: #385E1E;
+            --color-text-light: #FBF5DB;
+            --color-button-shadow: #E0B51A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background-image: url(pics/login.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        .auth-container {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+        
+        .logo-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            max-width: 1000px;
+        }
+
+        .logo-brand {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-links .auth-link {
+            background-color: var(--color-accent-yellow);
+            color: var(--color-primary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .hero-text {
+            color: var(--color-text-light);
+            font-size: 2.2em;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            padding-bottom: 30px;
+        }
+        
+        .tagline {
+            color: var(--color-text-light);
+            font-size: 1.4em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-card {
+            background-color: var(--color-white);
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .form-card h2 {
+            font-size: 1.8em;
+            color: var(--color-primary);
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .input-group input, 
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid var(--color-primary);
+            border-radius: 50px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: var(--color-white);
+            color: #333;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        
+        .input-group.select-wrapper::after {
+            content: "\f0d7";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-primary);
+            pointer-events: none;
+            font-size: 1.2em;
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            border-color: var(--color-accent-yellow);
+            box-shadow: 0 0 5px rgba(255, 210, 31, 0.5);
+        }
+
+        .input-group .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-primary);
+            font-size: 1.1em;
+            pointer-events: none;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 15px;
+            box-shadow: 0 4px 0 var(--color-button-shadow);
+        }
+
+        .login-btn {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            box-shadow: 0 4px 0 #617c3e;
+        }
+
+        .login-btn:hover {
+            background-color: #617c3e; 
+        }
+
+        .login-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #617c3e;
+        }
+
+        .signup-btn {
+            background-color: var(--color-accent-yellow);
+            color: var(--color-primary);
+            margin-top: 10px;
+        }
+
+        .signup-btn:hover {
+            background-color: #f7c936;
+        }
+        
+        .signup-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--color-button-shadow);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--color-primary);
+            font-size: 0.9em;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .new-here {
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 20px;
+        }
+        
+        .new-here a {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.85em;
+            color: var(--color-text-light);
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        
+        .site-logo {
+            height: 80px; 
+            width: auto; 
+            object-fit: contain; 
+            vertical-align: middle; 
+        }
+
+        @media (min-width: 800px) {
+            .main-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 50px;
+                padding-top: 50px;
+            }
+
+            .hero-container {
+                flex: 1;
+                text-align: left;
+            }
+            
+            .hero-text {
+                font-size: 3.5em;
+                text-align: left;
+                line-height: 1.1;
+            }
+            
+            .tagline {
+                font-size: 1.8em;
+                text-align: left;
+            }
+
+            .form-card {
+                flex: 1;
+                max-width: 450px;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="logo-header">
+        <div class="logo-brand">
+            <a href="index.html">
+                <img src="pics/homelogo.png" alt="Bili-Bili Batangas Logo" class="site-logo">
+            </a>
+        </div>
+        <div class="header-links">
+            <a href="#" id="toggleAuthButton" class="auth-link">Login / Sign Up</a>
+        </div>
+    </header>
+
+    <main class="auth-container">
+        <div class="main-content">
+            <div class="hero-container">
+                <h1 class="hero-text">Ala Eh! Sa Bahay Na Ang Shopping!</h1>
+                <p class="tagline">Mabuhay, Batangueño Shopper!</p>
+            </div>
+
+            <div class="form-card">
+                <div id="loginView">
+                    <h2 class="text-center">Welcome Back!</h2>
+
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="text" placeholder="Email Address" id="loginEmail" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" placeholder="Password" id="loginPassword" required>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button class="auth-button login-btn" onclick="handleLogin()">LOGIN</button>
+
+                    <p class="new-here">New here? <a href="#" onclick="showSignUp()">Create your account</a></p>
+                </div>
+                
+                <div id="signUpView" class="hidden">
+                    <h2 class="text-center">Create your account</h2>
+
+                    <div class="input-group select-wrapper">
+                        <i class="fas fa-user-tag input-icon"></i>
+                        <select id="userType" required>
+                            <option value="" disabled selected>Select User Type</option>
+                            <option value="customer">Customer</option>
+                            <option value="vendor">Vendor (Stall/Shop Owner)</option>
+                            <option value="rider">Rider (Delivery)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" placeholder="First Name" id="signupFirstName" required>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" placeholder="Last Name" id="signupLastName" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-phone-alt input-icon"></i>
+                        <input type="tel" placeholder="Mobile Number" id="signupPhone" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" placeholder="Email Address" id="signupEmail" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input type="password" placeholder="Password" id="signupPassword" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-check-circle input-icon"></i>
+                        <input type="password" placeholder="Confirm Password" id="signupConfirmPassword" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                        <input type="text" placeholder="Address" id="signupAddress" required>
+                    </div>
+
+                    <button class="auth-button signup-btn" onclick="handleSignUp()">NEXT</button>
+                    
+                    <p class="new-here">Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Privacy Policy | Terms & Conditions</p>
+        <p>Version 1.0</p>
+    </footer>
+
+    <div id="customModal" class="hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+        <div style="background: var(--color-white); padding: 30px; border-radius: 10px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3);">
+            <h3 id="modalTitle" style="color: var(--color-primary); margin-bottom: 15px;"></h3>
+            <p id="modalMessage" style="margin-bottom: 20px; color: #555;"></p>
+            <button onclick="closeModal()" style="background: var(--color-accent-yellow); color: var(--color-primary); padding: 8px 20px; border: none; border-radius: 5px; font-weight: 700; cursor: pointer;">OK</button>
+        </div>
+    </div>
+
+    <script>
+        function showModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        const loginView = document.getElementById('loginView');
+        const signUpView = document.getElementById('signUpView');
+        const toggleAuthButton = document.getElementById('toggleAuthButton');
+
+        function showSignUp() {
+            loginView.classList.add('hidden');
+            signUpView.classList.remove('hidden');
+        }
+
+        function showLogin() {
+            signUpView.classList.add('hidden');
+            loginView.classList.remove('hidden');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            showLogin();
+            
+            toggleAuthButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (loginView.classList.contains('hidden')) {
+                    showLogin();
+                } else {
+                    showSignUp();
+                }
+            });
+        });
+
+        async function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showModal("Error", "Please enter both email and password.");
+                return;
+            }
+
+            try {
+                const response = await fetch('php/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}&userType=customer`
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showModal("Success!", result.message);
+                    setTimeout(() => {
+                        window.location.href = result.redirect;
+                    }, 1500);
+                } else {
+                    showModal("Login Failed", result.message);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showModal("Error", "Could not connect to server. Make sure WAMP is running.");
+            }
+        }
+
+        async function handleSignUp() {
+    const userType = document.getElementById('userType').value;
+    const firstName = document.getElementById('signupFirstName').value.trim();
+    const lastName = document.getElementById('signupLastName').value.trim();
+    const phone = document.getElementById('signupPhone').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const confirmPassword = document.getElementById('signupConfirmPassword').value;
+    const address = document.getElementById('signupAddress').value.trim();
+
+    // Validation
+    if (!userType) {
+        showModal("Error", "Please select a User Type.");
+        return;
+    }
+    if (!firstName || !lastName) {
+        showModal("Error", "Please enter both first and last name.");
+        return;
+    }
+    if (password !== confirmPassword) {
+        showModal("Error", "Passwords do not match.");
+        return;
+    }
+    if (!phone || !email || !password || !address) {
+        showModal("Error", "Please fill out all required fields.");
+        return;
+    }
+
+    const formData = new URLSearchParams();
+    formData.append('userType', userType);
+    formData.append('firstName', firstName);
+    formData.append('lastName', lastName);
+    formData.append('phone', phone);
+    formData.append('email', email);
+    formData.append('password', password);
+    formData.append('address', address);
+
+    // Add placeholders for vendor/rider specific fields
+    if (userType === 'vendor') {
+        formData.append('storeName', 'Pending');
+    }
+    if (userType === 'rider') {
+        formData.append('vehicleType', 'Pending');
+    }
+
+    try {
+        const response = await fetch('php/register.php', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (result.success) {
+            showModal("Success! 🎉", result.message);
+            
+            setTimeout(() => {
+                closeModal();
+                
+                // ========== UPDATED REDIRECT PATHS ==========
+                if (result.user_id) {
+                    if (userType === 'vendor') {
+                        // Redirect to vendor step 2
+                        window.location.href = 'vendor/v_regis.html';
+                    } else if (userType === 'rider') {
+                        // Redirect to rider step 2
+                        window.location.href = 'rider/r_regis.html';
+                    } else if (userType === 'customer') {
+                        // Customers go straight to dashboard (no approval needed)
+                        window.location.href = 'customer/customer_dash.php';
+                    }
+                }
+                // ==========================================
+            }, 1500);
+        } else {
+            showModal("Registration Failed", result.message);
+        }
+
+    } catch (error) {
+        console.error('Fetch error:', error);
+        showModal("System Error", "Could not connect to the server. Please check if WAMP is running.");
+    }
+}
+
+// =====================================================
+// UPDATE handleLogin() function in registration.html
+// =====================================================
+
+async function handleLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if (!email || !password) {
+        showModal("Error", "Please enter both email and password.");
+        return;
+    }
+
+    try {
+        const response = await fetch('php/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}&userType=customer`
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            showModal("Success!", result.message);
+            
+            setTimeout(() => {
+                closeModal();
+                
+                // ========== UPDATED: Check user type before redirecting ==========
+                // The redirect URL is set by login.php based on user type
+                // But for vendors/riders, go to status check page instead
+                if (result.redirect) {
+    window.location.href = result.redirect;
+} else {
+    // Fallback just in case
+    window.location.href = 'customer/customer_dash.php';
+}
+                // ===================================================================
+            }, 1500);
+        } else {
+            showModal("Login Failed", result.message);
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showModal("Error", "Could not connect to server. Make sure WAMP is running.");
+    }
+}
+
+    </script>
+</body>
+</html>

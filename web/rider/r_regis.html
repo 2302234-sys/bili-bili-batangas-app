@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rider Registration - Step 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --primary: #76944C;
+            --accent: #FFD21F;
+            --dark: #385E1E;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 0.5rem; }
+        .header p { color: #666; font-size: 1rem; }
+        .progress-bar { display: flex; justify-content: space-between; margin-bottom: 2rem; }
+        .progress-step { flex: 1; text-align: center; padding: 0.5rem; position: relative; }
+        .progress-step::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #ddd;
+            z-index: 0;
+        }
+        .progress-step.active::before { background: var(--primary); }
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+        }
+        .progress-step.active .progress-circle { background: var(--primary); color: white; }
+        .progress-step.completed .progress-circle { background: var(--accent); color: var(--dark); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 600; }
+        .form-group label .required { color: red; }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        .file-upload {
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .file-upload:hover { background: #f5f5f5; }
+        .file-upload input[type="file"] { display: none; }
+        .file-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        .file-upload-label i { font-size: 3rem; color: var(--primary); }
+        .file-name { margin-top: 0.5rem; color: var(--primary); font-weight: 600; }
+        .buttons { display: flex; gap: 1rem; margin-top: 2rem; }
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.02); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: #ddd; color: #333; }
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .alert.show { display: block; }
+        .alert-error { background: #fee; border: 2px solid #f88; color: #c00; }
+        .alert-success { background: #efe; border: 2px solid #8f8; color: #080; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-motorcycle"></i> Rider Registration</h1>
+            <p>Complete your rider information</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-step completed">
+                <div class="progress-circle"><i class="fas fa-check"></i></div>
+                <div>Basic Info</div>
+            </div>
+            <div class="progress-step active">
+                <div class="progress-circle">2</div>
+                <div>Vehicle Details</div>
+            </div>
+            <div class="progress-step">
+                <div class="progress-circle">3</div>
+                <div>Verification</div>
+            </div>
+        </div>
+
+        <div id="alertBox" class="alert"></div>
+
+        <form id="riderForm" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Vehicle Plate Number <span class="required">*</span></label>
+                <input type="text" id="vehiclePlate" required placeholder="e.g., ABC 1234">
+            </div>
+
+            <div class="form-group">
+                <label>Upload Driver's License <span class="required">*</span></label>
+                <div class="file-upload" onclick="document.getElementById('licenseFile').click()">
+                    <label class="file-upload-label">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click to upload driver's license</span>
+                        <span style="font-size: 0.8rem; color: #999;">PDF, JPG, or PNG (Max 5MB)</span>
+                    </label>
+                    <input type="file" id="licenseFile" accept=".pdf,.jpg,.jpeg,.png">
+                    <div class="file-name" id="fileName"></div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="btn btn-secondary" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Submit Application <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('licenseFile').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || '';
+            document.getElementById('fileName').textContent = fileName ? '✓ ' + fileName : '';
+        });
+
+        document.getElementById('riderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const vehiclePlate = document.getElementById('vehiclePlate').value.trim();
+            
+            if (!vehiclePlate) {
+                showAlert('Please enter your vehicle plate number', 'error');
+                return;
+            }
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            const formData = new FormData();
+            formData.append('vehiclePlate', vehiclePlate);
+            
+            const licenseFile = document.getElementById('licenseFile').files[0];
+            if (licenseFile) {
+                if (licenseFile.size > 5 * 1024 * 1024) {
+                    showAlert('File size must be less than 5MB', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Submit Application <i class="fas fa-arrow-right"></i>';
+                    return;
+                }
+                formData.append('licenseFile', licenseFile);
+            }
+
+            try {
+                // FIXED: Correct path to rider_complete_registration.php
+                const response = await fetch('../php/rider_complete_registration.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert('Application submitted! Redirecting...', 'success');
+                    // Redirect to rider dashboard
+                    setTimeout(() => {
+                        window.location.href = 'r_dash.php';
+                    }, 1500);
+                } else {
+                    showAlert(result.message || 'Registration failed', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Submit Application <i class="fas fa-arrow-right"></i>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Network error. Please check your connection.', 'error');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Application <i class="fas fa-arrow-right"></i>';
+            }
+        });
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = 'alert alert-' + type + ' show';
+            
+            if (type === 'error') {
+                setTimeout(() => {
+                    alertBox.classList.remove('show');
+                }, 5000);
+            }
+        }
+
+        function goBack() {
+            if (confirm('Are you sure? Your progress will be lost.')) {
+                window.location.href = '../registration.html';
+            }
+        }
+    </script>
+</body>
+</html>

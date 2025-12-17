@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bili-Bili Batangas Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-yellow: #FFC107; 
+            --primary-green: #43A047;  
+            --dark-green: #1B5E20;     
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --gray-bg: #f5f5f5;
+            --danger: #d32f2f;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('pics/bg.png'); 
+            background-size: cover;        
+            background-position: center;  
+            background-attachment: fixed;
+            background-repeat: no-repeat;  
+            color: var(--text-dark);
+            padding-bottom: 50px;
+        }
+
+        /* --- HEADER --- */
+        .top-header {
+            background-color: var(--primary-yellow);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 50px; width: auto; object-fit: contain; display: block; }
+
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 2rem;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .search-icon-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .action-item {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+            color: var(--white);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .login-btn {
+            background: var(--white);
+            color: var(--primary-yellow);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.05);
+            background: #f9f9f9;
+        }
+
+        /* --- NAV --- */
+        .category-wrapper {
+            position: relative;
+            background: var(--white);
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sub-nav { 
+            width: 90%;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex; 
+            gap: 2rem; 
+            padding: 1rem 0;
+            align-items: center; 
+            scroll-behavior: smooth;
+            scrollbar-width: none; 
+        }
+        .sub-nav::-webkit-scrollbar { display: none; }
+        
+        .nav-link { 
+            color: var(--text-dark); 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.95rem; 
+            cursor: pointer; 
+            transition: color 0.2s;
+            flex-shrink: 0; 
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--white); background-color: var(--primary-green); }
+        
+        .nav-arrow {
+            background: white;
+            border: 1px solid #eee;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark-green);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: absolute;
+            z-index: 10;
+            transition: background 0.2s;
+        }
+        .nav-arrow.left { left: 10px; }
+        .nav-arrow.right { right: 10px; }
+
+        /* --- MAIN CONTENT --- */
+        .main-container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+        .promo-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+        
+        .promo-banner { 
+            background: #C8E6C9; 
+            border-radius: 20px; 
+            padding: 3rem; 
+            position: relative; 
+            overflow: hidden; 
+            height: 320px; 
+            display: flex; 
+            align-items: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+        }
+        
+        .promo-content { z-index: 2; position: relative; }
+        .promo-content h1 { color: var(--dark-green); font-size: 2.8rem; line-height: 1.2; margin-bottom: 1.5rem; font-weight: 800; }
+        .promo-badge { background: var(--primary-yellow); color: var(--text-dark); padding: 8px 18px; border-radius: 50px; font-weight: 800; display: inline-block; margin-bottom: 15px; font-size: 0.9rem; }
+        
+        .promo-side { display: flex; flex-direction: column; gap: 1.5rem; }
+        
+        .side-card { 
+            background: var(--white); 
+            border-radius: 20px; 
+            padding: 2rem; 
+            flex: 1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.2s; 
+            cursor: pointer;
+        }
+        .side-card:hover { transform: translateY(-3px); }
+        .side-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+        .section-header {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* --- SHOPS GRID --- */
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .shop-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+        .shop-card:hover { transform: translateY(-5px); }
+        .shop-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 6px; background: var(--primary-green);
+        }
+
+        .shop-image-placeholder {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: #E8F5E9; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: var(--primary-green); margin: 0 auto 1rem;
+            border: 2px solid var(--primary-green);
+        }
+        
+        .shop-name { font-weight: 800; color: var(--text-dark); font-size: 1.1rem; margin-bottom: 0.3rem; }
+        .shop-section { color: #666; font-size: 0.85rem; margin-bottom: 1.2rem; font-style: italic; }
+        
+        .view-stall-btn {
+            background: var(--dark-green); color: white;
+            padding: 0.6rem 1.2rem; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 700; border: none; width: 100%;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; }
+        
+        .product-card { 
+            background: var(--white); border-radius: 16px; overflow: hidden; 
+            display: flex; flex-direction: column; border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.2s; cursor: pointer;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        .product-image { 
+            width: 100%; height: 180px; object-fit: contain; 
+            background: #fff; padding: 15px; border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-details { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text-dark); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .price { font-weight: 800; font-size: 1.3rem; color: var(--dark-green); }
+        
+        .add-btn { 
+            background-color: var(--dark-green); color: var(--white); 
+            border: none; padding: 8px 20px; border-radius: 50px; 
+            font-size: 0.9rem; font-weight: 700; cursor: pointer; 
+        }
+        .add-btn:hover { background-color: var(--primary-green); }
+
+        .loading, .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .top-header { padding: 0.8rem 1rem; }
+            .logo-img { height: 40px; } 
+            .search-container { margin: 0 1rem; }
+            .promo-grid { grid-template-columns: 1fr; }
+            .header-actions span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo">
+            <img src="pics/headerlogo.png" alt="Bili-Bili Batangas" class="logo-img">
+        </a>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search for products..." onkeyup="searchProducts()">
+            <button class="search-icon-btn"><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="header-actions">
+            <div class="action-item" onclick="alert('FAQs coming soon!')"><i class="fas fa-question-circle"></i> Help</div>
+            <div class="action-item" onclick="requireLogin('cart')"><i class="fas fa-shopping-cart"></i> Cart</div>
+            
+            <a href="registration.html" class="login-btn">
+                <i class="fas fa-user"></i> Login / Sign Up
+            </a>
+        </div>
+    </header>
+
+    <div class="category-wrapper">
+        <div class="nav-arrow left" onclick="scrollNav(-1)"><i class="fas fa-chevron-left"></i></div>
+        <nav class="sub-nav" id="sub-nav">
+            <a class="nav-link active" onclick="filterByCategory('all')">All Items</a>
+            <a class="nav-link" onclick="filterByCategory('Meat & Poultry')">Meat & Poultry</a>
+            <a class="nav-link" onclick="filterByCategory('Fish & Seafood')">Fish & Seafood</a>
+            <a class="nav-link" onclick="filterByCategory('Vegetables')">Vegetables</a>
+            <a class="nav-link" onclick="filterByCategory('Fruits')">Fruits</a>
+            <a class="nav-link" onclick="filterByCategory('Rice & Grains')">Rice & Grains</a>
+            <a class="nav-link" onclick="filterByCategory('Eggs & Dairy')">Eggs & Dairy</a>
+            <a class="nav-link" onclick="filterByCategory('Spices')">Spices</a>
+            <a class="nav-link" onclick="filterByCategory('Dried Goods')">Dried Goods</a>
+            <a class="nav-link" onclick="filterByCategory('Snacks & Bakery')">Snacks & Kakanin</a>
+            <a class="nav-link" onclick="filterByCategory('Home Essentials')">Home Essentials</a>
+        </nav>
+        <div class="nav-arrow right" onclick="scrollNav(1)"><i class="fas fa-chevron-right"></i></div>
+    </div>
+
+    <div class="main-container">
+        <section class="promo-grid">
+            <div class="promo-banner">
+                <div class="promo-content">
+                    <span class="promo-badge">SUPER SULIT</span>
+                    <h1>FREE DELIVERY!<br><span style="font-size: 1.1rem; color: #333; font-weight: 500;">Within the first 2km for orders ₱1,000 & up.</span></h1>
+                    <button class="add-btn" style="padding: 12px 25px; font-size: 1rem;" onclick="requireLogin('order')">Order Now</button>
+                </div>
+                <div style="font-size: 10rem; color: var(--dark-green); opacity: 0.15; position: absolute; right: -20px; bottom: -40px;">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+            </div>
+            <div class="promo-side">
+                <div class="side-card" onclick="scrollToProducts()">
+                    <div>
+                        <h3>Ala Eh! Fresh Dine!</h3>
+                        <p style="font-size: 0.9rem; color: #666;">Diretso agad sa inyo.</p>
+                    </div>
+                </div>
+                <div class="side-card" style="background: #FFF9C4;" onclick="scrollToShops()">
+                    <div>
+                        <h3>Support Local</h3>
+                        <p style="font-size: 0.9rem; color: #666;">Discover unique Batangas products</p>
+                    </div>
+                    <i class="fas fa-store" style="font-size: 2.5rem; color: var(--primary-yellow);"></i>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-header" id="shopsTitle">Featured Shops</h2>
+        <div class="shops-grid" id="shopsContainer">
+            <div class="loading">Loading shops...</div>
+        </div>
+
+        <h2 class="section-header" id="productsTitle">Palengke Picks</h2>
+        <div class="products-grid" id="productsContainer">
+            <div class="loading">Loading products...</div>
+        </div>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let allShops = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadShops();
+            loadProducts();
+        });
+
+        // --- AUTHENTICATION GATEKEEPER ---
+        function requireLogin(action) {
+            let msg = "You need to log in to access this feature.";
+            if(action === 'cart') msg = "Please log in to view your cart.";
+            if(action === 'add') msg = "Please log in to add items to your cart.";
+            if(action === 'order') msg = "Please log in to place an order.";
+
+            if(confirm(msg + "\n\nDo you want to Login/Sign Up now?")) {
+                window.location.href = 'registration.html';
+            }
+        }
+
+        // --- FETCH DATA ---
+        async function loadShops() {
+            try {
+                const res = await fetch('php/get_shops.php');
+                const data = await res.json();
+                if(data.success) {
+                    allShops = data.shops;
+                    renderShops(allShops);
+                }
+            } catch(e) { console.error("Error loading shops", e); }
+        }
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('php/get_products.php');
+                const data = await res.json();
+                if(data.success) {
+                    allProducts = data.products;
+                    renderProducts(allProducts);
+                } else {
+                    document.getElementById('productsContainer').innerHTML = '<div class="empty-state">No products available right now.</div>';
+                }
+            } catch(e) { console.error("Error loading products", e); }
+        }
+
+        // --- RENDER FUNCTIONS ---
+        // index.html - Update this specific function inside your script tag
+function renderShops(shops) {
+    const container = document.getElementById('shopsContainer');
+    if(shops.length === 0) {
+        container.innerHTML = '<div class="empty-state">No active shops found.</div>';
+        return;
+    }
+    container.innerHTML = shops.map(shop => {
+        // LOGIC: Check if shop.image exists. Since index is in root, use path directly.
+        // If no image, use the generic icon.
+        const imgHtml = shop.image 
+            ? `<img src="${shop.image}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` 
+            : `<i class="fas fa-store"></i>`;
+
+        return `
+            <div class="shop-card" onclick="alert('Please login to view shop items.')">
+                <div class="shop-image-placeholder" style="${shop.image ? 'padding:0; overflow:hidden; border:none;' : ''}">
+                    ${imgHtml}
+                </div>
+                <div class="shop-name">${shop.name}</div>
+                <div class="shop-section">${shop.section}</div>
+                <button class="view-stall-btn">View Stall</button>
+            </div>
+        `;
+    }).join('');
+}
+        function renderProducts(products) {
+            const container = document.getElementById('productsContainer');
+            if(products.length === 0) {
+                container.innerHTML = '<div class="empty-state">No matching products found.</div>';
+                return;
+            }
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image ${!p.product_image ? 'placeholder' : ''}">
+                        ${p.product_image ? `<img src="${p.product_image}" style="width:100%; height:100%; object-fit:contain;">` : '<i class="fas fa-box-open"></i>'}
+                    </div>
+                    <div class="product-details">
+                        <div class="product-name">${p.product_name}</div>
+                        <div style="font-size:0.8rem; color:#666; margin-bottom:5px;">${p.vendor_name}</div>
+                        <div class="price-row">
+                            <div class="price">₱${parseFloat(p.price).toFixed(2)}</div>
+                            <button class="add-btn" onclick="event.stopPropagation(); requireLogin('add')">Add</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- FILTER & SEARCH ---
+        function searchProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allProducts.filter(p => 
+                p.product_name.toLowerCase().includes(query) || 
+                p.vendor_name.toLowerCase().includes(query)
+            );
+            renderProducts(filtered);
+            scrollToProducts();
+        }
+
+        function filterByCategory(category) {
+            // Update active nav state
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            // Find specific link by text content (approximate)
+            const links = document.querySelectorAll('.nav-link');
+            for(let link of links) {
+                if(link.textContent.includes(category) || (category === 'all' && link.textContent.includes('All'))) {
+                    link.classList.add('active');
+                }
+            }
+
+            if(category === 'all') {
+                renderProducts(allProducts);
+                document.getElementById('productsTitle').innerText = "Palengke Picks";
+            } else {
+                // Flexible matching for categories
+                const filtered = allProducts.filter(p => p.category.includes(category));
+                renderProducts(filtered);
+                document.getElementById('productsTitle').innerText = category;
+            }
+            scrollToProducts();
+        }
+
+        function filterByVendor(vendorName) {
+            const filtered = allProducts.filter(p => p.vendor_name === vendorName);
+            renderProducts(filtered);
+            document.getElementById('productsTitle').innerText = "Products by: " + vendorName;
+            scrollToProducts();
+        }
+
+        // --- UTILS ---
+        function scrollNav(direction) {
+            const nav = document.getElementById('sub-nav');
+            nav.scrollBy({ left: direction * 200, behavior: 'smooth' });
+        }
+
+        function scrollToProducts() {
+            document.getElementById('productsTitle').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function scrollToShops() {
+            document.getElementById('shopsTitle').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
